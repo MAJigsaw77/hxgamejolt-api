@@ -1,5 +1,6 @@
 package hxgamejolt;
 
+import haxe.extern.EitherType;
 import hxgamejolt.data.GJFriend;
 import hxgamejolt.data.GJScore;
 import hxgamejolt.data.GJTable;
@@ -7,7 +8,6 @@ import hxgamejolt.data.GJTime;
 import hxgamejolt.data.GJTrophy;
 import hxgamejolt.data.GJUser;
 import hxgamejolt.util.GameJoltHttp;
-import hxgamejolt.util.OneOfTwo;
 
 /**
  * Callbacks for handling responses without a return value.
@@ -981,8 +981,8 @@ class GameJolt
 	 * @param Response The response callbacks for success and failure cases.
 	 * @return The configured HTTP request.
 	 */
-	public static function updateDataFromDataStore(Key:String, Operation:String, Value:OneOfTwo<String, Int>, ?UserName:String, ?UserToken:String,
-			?Response:GameJoltTypeCallback<OneOfTwo<String, Int>>):GameJoltHttp
+	public static function updateDataFromDataStore(Key:String, Operation:String, Value:EitherType<String, Int>, ?UserName:String, ?UserToken:String,
+			?Response:GameJoltTypeCallback<EitherType<String, Int>>):GameJoltHttp
 	{
 		if ((game_id == null || game_id.length == 0) || (private_key == null || private_key.length == 0))
 		{
