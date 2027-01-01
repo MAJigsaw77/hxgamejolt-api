@@ -1,6 +1,6 @@
 package hxgamejolt.data;
 
-import hxgamejolt.util.OneOfTwo;
+import haxe.extern.EitherType;
 
 /**
  * The difficulty level of the trophy.
@@ -34,7 +34,7 @@ class GJTrophy
 	public final imageUrl:String;
 
 	/** Date/time when the trophy was achieved by the user, or false if not achieved. */
-	public final achieved:OneOfTwo<Bool, String>;
+	public final achieved:EitherType<Bool, String>;
 
 	/**
 	 * Initialize a trophy instance with data from a HTTP request.
